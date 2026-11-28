@@ -14,10 +14,10 @@ from arras.module import Module
 from arras.model import Model
 from arras import exitcodes
 
-MODULES = ["reliability", "reliability.myclass"]
+MODULES = ["reliability", "reliability.metrics", "reliability.eventgen", "reliability.cost"]
 """Modules whose docstring examples are tested (add each class module)"""
 
-CLASSES = ["myclass"]
+CLASSES = ["metrics", "eventgen", "cost"]
 """Classes in gridlabd's registration order"""
 
 @pytest.mark.parametrize("name", MODULES)
@@ -39,6 +39,14 @@ def test_readme():
     result = runner.summarize(verbose=False)
     assert result.failed == 0 and result.attempted > 0
 
+GLOBALS = ["reliability::message_flags", "reliability::enable_subsecond_models",
+    "reliability::maximum_event_length", "reliability::report_event_log",
+    "reliability::deltamode_timestep", "default_cost_type"] + [f"reliability::{x}_{y}"
+    for x in ("FOOD", "WATER", "SEPTIC", "GEN_BASIC", "GEN_COMFORT", "GEN_ALL", "LODGING",
+        "BUSINESS", "ELDERCARE", "HEATING", "COOKING", "LIGHTS", "WAGES")
+    for y in ("delay_time[h]", "fixed_cost[$]", "variable_cost[$/h]")]
+"""Globals in gridlabd's creation order"""
+
 def test_load():
     """GLM `module reliability;` registers the module, its classes in
     gridlabd's order, and its globals, once per process"""
@@ -46,7 +54,18 @@ def test_load():
     m.read_glm("module reliability;\n")
     assert [x.name for x in reliability.classes()] == CLASSES
     assert Module.find("reliability") is not None
-    assert m.globals.isdefined("reliability::message_flags")
+    names = [x for x in m.globals._vars if x in GLOBALS] # pylint: disable=protected-access
+    assert names == GLOBALS
+    for name in GLOBALS:
+        assert m.globals.isdefined(name)
+    globs = m.globals
+    assert globs.getvalue("reliability::enable_subsecond_models") is False
+    assert globs.getvalue("reliability::maximum_event_length") == 432000
+    assert globs.getvalue("reliability::report_event_log") is True
+    assert globs.getvalue("reliability::deltamode_timestep") == 10000000
+    assert globs.get("default_cost_type") == "LIGHTS|COOKING|HEATING|FOOD"
+    assert globs.getvalue("reliability::GEN_ALL_fixed_cost[$]") == 8000
+    assert globs.getvalue("reliability::WATER_variable_cost[$/h]") == 6.25
     second = Model()
     second.read_glm("module reliability;\n")
     assert [x.name for x in reliability.classes()] == CLASSES
@@ -57,12 +76,24 @@ def test_classes():
     `test_validate_classes.py`; check here the defaults that `create()`
     sets, which the validation cannot see)"""
     Model().read_glm("module reliability;\n")
-    myclass = Class.find("myclass", module="reliability")
-    assert [p.name for p in myclass.properties()] == ["value", "step", "interval", "status"]
-    assert myclass.find_property("interval").unit == "s"
-    assert myclass.find_property("interval").default == "3600 s"
-    assert list(myclass.find_property("status").keywords) == ["ON", "OFF"]
-    assert myclass.trl == _common.TRL_PROTOTYPE
+    metrics = Class.find("metrics", module="reliability")
+    assert [p.name for p in metrics.properties()] == ["report_file", "customer_group",
+        "module_metrics_object", "metrics_of_interest", "metric_interval", "report_interval"]
+    assert metrics.find_property("report_interval").default == "31536000 s"
+    assert metrics.trl == _common.TRL_DEMONSTRATED
+    eventgen = Class.find("eventgen", module="reliability")
+    defaults = {p.name: p.default for p in eventgen.properties()}
+    assert defaults["failure_dist"] == "EXPONENTIAL"
+    assert defaults["restoration_dist"] == "PARETO"
+    assert float(defaults["failure_dist_param_1"]) == 1/2592000
+    assert defaults["restoration_dist_param_2"] == "1.00027785496"
+    assert defaults["max_outage_length"] == "432000 s"
+    assert defaults["max_simultaneous_faults"] == "-1"
+    assert defaults["switch_state"] == "1"
+    assert list(eventgen.find_property("failure_dist").keywords)[0] == "TRIANGLE"
+    cost = Class.find("cost", module="reliability")
+    assert cost.find_property("total").unit == "$"
+    assert cost.trl == _common.TRL_PROTOTYPE
 
 def test_outside_run():
     """Handlers work only during a run"""
@@ -75,15 +106,15 @@ def test_not_module_object(helpers):
     assert runner.returncode == exitcodes.RUNERR
     assert "is not a reliability object" in runner.stderr[-1]
 
-def test_myclass_steps(helpers):
-    """`value` grows by `step` at each `interval`"""
-    runner = helpers.run('object myclass { name "c"; step 2; interval 1800; }', stop="2020-01-01 02:00:00")
-    assert runner.returncode == exitcodes.SUCCESS, runner.stderr
-    assert runner.model.get_property("c", "value") == "8 W"
-    assert runner.model.get_property("c", "status") == "ON"
-
-def test_myclass_bad_interval(helpers):
-    """A non-positive interval fails initialization with an error"""
-    runner = helpers.run('object myclass { name "c"; interval 0; }')
-    assert runner.returncode == exitcodes.INIERR
-    assert runner.stderr[0] == "ERROR [INIT]: myclass:c: interval must be positive (0 s)"
+def test_function_lookup(helpers, faults):
+    """`function()` finds the classmethods of the behavior classes of other
+    modules' packages, through class inheritance, and nothing for classes
+    of no package"""
+    Module.find("faults").register_class("sub_link").set_parent("test_link")
+    m = helpers.model('class test { double x; }\n'
+        'object test_link { name "l"; }\nobject sub_link { name "s"; }\nobject test { name "t"; }')
+    assert _common.function(m, "l", "create_fault").__wrapped__ == faults.create_fault
+    assert _common.function(m, "s", "fix_fault").__wrapped__ == faults.fix_fault
+    assert _common.function(m, "l", "nosuch") is None
+    assert _common.function(m, "t", "create_fault") is None
+    assert _common.label(m, "l") == "l"

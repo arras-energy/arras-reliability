@@ -1,58 +1,285 @@
 {
  "source": {
   "repository": "https://github.com/arras-energy/gridlabd",
-  "commit": "0000000000000000000000000000000000000000",
+  "commit": "076e78a6c16b2fbe472a31854f87bfee6deae5a9",
   "files": [
-   "module/reliability/reliability.cpp"
-  ],
-  "note": "TEMPLATE: hand-written for the example class myclass; replace with the output of extract_classes.py"
+   "module/reliability/metrics.cpp",
+   "module/reliability/eventgen.cpp",
+   "module/reliability/cost.cpp"
+  ]
  },
  "classes": {
-  "myclass": {
+  "metrics": {
    "passconfig": [
-    "BOTTOMUP",
-    "PRETOPDOWN"
+    "POSTTOPDOWN",
+    "AUTOLOCK"
    ],
-   "trl": 7,
+   "trl": 6,
    "properties": [
     {
-     "name": "value",
-     "type": "double",
-     "unit": "W",
+     "name": "report_file",
+     "type": "char1024",
+     "unit": null,
      "flags": [],
      "keywords": {},
-     "default": "0 W",
-     "description": "the value that grows by step at each interval"
+     "default": null,
+     "description": null
     },
     {
-     "name": "step",
-     "type": "double",
-     "unit": "W",
+     "name": "customer_group",
+     "type": "char1024",
+     "unit": null,
      "flags": [],
      "keywords": {},
-     "default": "1 W",
-     "description": "the amount added to value at each interval"
+     "default": null,
+     "description": null
     },
     {
-     "name": "interval",
+     "name": "module_metrics_object",
+     "type": "object",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "metrics_of_interest",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "metric_interval",
      "type": "double",
      "unit": "s",
      "flags": [],
      "keywords": {},
-     "default": "3600 s",
-     "description": "the time between steps"
+     "default": null,
+     "description": null
     },
     {
-     "name": "status",
+     "name": "report_interval",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    }
+   ]
+  },
+  "eventgen": {
+   "passconfig": [
+    "PRETOPDOWN",
+    "POSTTOPDOWN",
+    "AUTOLOCK"
+   ],
+   "trl": 6,
+   "properties": [
+    {
+     "name": "target_group",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "fault_type",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "failure_dist",
      "type": "enumeration",
      "unit": null,
      "flags": [],
      "keywords": {
-      "OFF": 0,
-      "ON": 1
+      "UNIFORM": 0,
+      "NORMAL": 1,
+      "LOGNORMAL": 2,
+      "BERNOULLI": 3,
+      "PARETO": 4,
+      "EXPONENTIAL": 5,
+      "RAYLEIGH": 6,
+      "WEIBULL": 7,
+      "GAMMA": 8,
+      "BETA": 9,
+      "TRIANGLE": 10
      },
-     "default": "OFF",
-     "description": "ON once the object is initialized"
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "restoration_dist",
+     "type": "enumeration",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "UNIFORM": 0,
+      "NORMAL": 1,
+      "LOGNORMAL": 2,
+      "BERNOULLI": 3,
+      "PARETO": 4,
+      "EXPONENTIAL": 5,
+      "RAYLEIGH": 6,
+      "WEIBULL": 7,
+      "GAMMA": 8,
+      "BETA": 9,
+      "TRIANGLE": 10
+     },
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "failure_dist_param_1",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "failure_dist_param_2",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "restoration_dist_param_1",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "restoration_dist_param_2",
+     "type": "double",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "manual_outages",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "max_outage_length",
+     "type": "double",
+     "unit": "s",
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "max_simultaneous_faults",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": null
+    },
+    {
+     "name": "controlled_switch",
+     "type": "char256",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "Name of a switch to manually fault/un-fault"
+    },
+    {
+     "name": "switch_state",
+     "type": "int32",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "Current state (1=closed, 0=open) for the controlled switch"
+    },
+    {
+     "name": "external_fault_event",
+     "type": "char1024",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "This variable is populated from external programs with a fault they would like to add/remove to the system."
+    },
+    {
+     "name": "use_external_faults",
+     "type": "bool",
+     "unit": null,
+     "flags": [],
+     "keywords": {},
+     "default": null,
+     "description": "Boolean to let the object know to check for faults messages from an external source."
+    }
+   ]
+  },
+  "cost": {
+   "passconfig": [
+    "AUTOLOCK"
+   ],
+   "trl": 7,
+   "properties": [
+    {
+     "name": "total",
+     "type": "double",
+     "unit": "$",
+     "flags": [
+      "OUTPUT"
+     ],
+     "keywords": {},
+     "default": null,
+     "description": "Total cost of outages"
+    },
+    {
+     "name": "type",
+     "type": "set",
+     "unit": null,
+     "flags": [],
+     "keywords": {
+      "FOOD": 1,
+      "WATER": 2,
+      "SEPTIC": 4,
+      "GEN_BASIC": 8,
+      "GEN_COMFORT": 16,
+      "GEN_ALL": 32,
+      "LODGING": 64,
+      "BUSINESS": 128,
+      "ELDERCARE": 256,
+      "HEATING": 512,
+      "COOKING": 1024,
+      "LIGHTS": 2048,
+      "WAGES": 4096
+     },
+     "default": null,
+     "description": "Type of costs incurred during outages"
     }
    ]
   }

@@ -43,7 +43,7 @@ TRL = {"TRL_UNKNOWN": 0, "TRL_PRINCIPLE": 1, "TRL_CONCEPT": 2, "TRL_PROOF": 3,
 MODULE = "reliability"
 """gridlabd module folder (`module/MODULE/`)"""
 
-ORDER = ("reliability.cpp",)
+ORDER = ("metrics.cpp", "eventgen.cpp", "cost.cpp")
 """Files in the order `init()` (in `init.cpp` or `MODULE.cpp`) registers
 their classes; list each file that calls `gl_register_class()` or
 `gld_class::create()`"""

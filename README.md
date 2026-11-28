@@ -4,7 +4,9 @@
 
 # arras-reliability
 
-The gridlabd `reliability` module for [Arras Energy](https://www.arras.energy/), implemented in Python for the [`arras`](https://github.com/arras-energy/arras) engine. The package provides the class `myclass` and the `reliability::message_flags` global, as gridlabd's `module/reliability` publishes them.
+The gridlabd `reliability` module for [Arras Energy](https://www.arras.energy/), implemented in Python for the [`arras`](https://github.com/arras-energy/arras) engine. The package provides the classes `metrics` (customer interruptions and IEEE 1366 reliability indices, computed by a powerflow `power_metrics` object, with a report file), `eventgen` (random, manual, added, and external fault events), and `cost` (end-user outage costs of a triplex meter's customer), and the module's globals, as gridlabd's `module/reliability` publishes them.
+
+The powerflow module (`arras-powerflow`) does not port faults yet: its links do not publish `create_fault` and `fix_fault`, and its meters do not set `customer_interrupted`. Until it does, `eventgen` cannot fault powerflow objects, and `metrics` and `cost` work with the interruptions written to the meters (by a player, for example). See the documentation of each class for the functions it calls and the differences from gridlabd.
 
 ## Documentation
 
@@ -24,20 +26,26 @@ The package needs Python 3.12 and `arras`, which `pip` installs from `arras-ener
 
 ## Example
 
-A model loads the module as gridlabd does, with `module reliability;`:
+A model loads the module as gridlabd does, with `module reliability;`. Here a `cost` object adds up the costs of a ten-hour outage of its meter's customer, which a player writes (`module tape;`, from `arras-tape`):
 
 ```python
 >>> from arras import Model, Runner
+>>> with open("outage.csv", "w") as fh:
+...     _ = fh.write("2020-01-01 01:00:00,TRUE\n2020-01-01 11:00:00,FALSE\n")
 >>> m = Model()
 >>> m.read_glm("""
-... clock { timezone "UTC"; starttime "2020-01-01 00:00:00"; stoptime "2020-01-01 02:00:00"; }
+... clock { timezone "UTC"; starttime "2020-01-01 00:00:00"; stoptime "2020-01-02 00:00:00"; }
+... module powerflow;
 ... module reliability;
-... object myclass { name "c1"; step 5 W; }
+... module tape;
+... object triplex_meter { name "m"; phases AS; nominal_voltage 120; bustype SWING;
+...     object player { file "outage.csv"; property "customer_interrupted"; }; }
+... object cost { name "c"; parent "m"; type "FOOD|LIGHTS"; }
 ... """)
 >>> Runner(model=m).returncode
 0
->>> m.get_property("c1", "value")
-'10 W'
+>>> m.get_property("c", "total")
+'187.0'
 ```
 
 The classes of the module, in gridlabd's registration order:
@@ -45,7 +53,7 @@ The classes of the module, in gridlabd's registration order:
 ```python
 >>> import reliability
 >>> [oclass.name for oclass in reliability.classes()]
-['myclass']
+['metrics', 'eventgen', 'cost']
 ```
 
 ## Maintenance
@@ -53,7 +61,9 @@ The classes of the module, in gridlabd's registration order:
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -e . pytest pytest-cov
-pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert"  # the autotests load module assert
+pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
+  "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
+  "arras-tape @ git+https://github.com/arras-energy/arras-tape"  # the tests load modules assert, powerflow, and tape
 pytest --cov                                          # tests, with coverage
 python3 src/reliability/_validate/validate_classes.py    # classes against gridlabd's
 python3 .github/check_manifest.py                     # MANIFEST.md covers every file

@@ -1,31 +1,55 @@
 Test data
 ---------
 
-TEMPLATE: the two files here are examples for the class `myclass`.
-Replace them with the autotests of gridlabd's `module/reliability/autotest/`,
-and record their provenance and changes below.
+The gridlabd reliability autotests ported to `arras`, and their players.
 
 ## Source
 
 | File | Source | Changes |
 | ---- | ------ | ------- |
-| `test_myclass.glm` | example (not from gridlabd) | |
-| `test_myclass_err.glm` | example (not from gridlabd); must fail | |
+| `test_cost.glm` | `test_cost.glm` | see below |
+| `test_cost_outage.csv` | `test_cost_outage.csv` | time zone abbreviations removed |
 
 Ported from [arras-energy/gridlabd](https://github.com/arras-energy/gridlabd)
 `master` at 076e78a (2026-08-16), `module/reliability/autotest/`, on
-YYYY-MM-DD.
+2026-11-28.
 
 ## Changes made for `arras`
 
-Changes that the ported autotests commonly need (list those made):
+`test_cost.glm`:
 
-- GLM stand-ins (`class NAME { ... }`) for classes of modules that are
-  not dependencies of this package;
-- IANA time zones in place of gridlabd's POSIX ones;
-- `#on_exit` comparisons replaced by assertions in
-  `../test_reliability_autotest.py`.
+- the `#ifexist` block that finds the player in the parent folder is
+  removed (`arras` does not support `#ifexist`; the test runs in a folder
+  with the data copied there), and the player's file is
+  `test_cost_outage.csv`;
+- the time zone is the IANA `America/Los_Angeles` (gridlabd:
+  `US/CA/San Francisco`), and the clock times have no `PDT`;
+- the triplex meter is a `SWING` bus, since `arras-powerflow` fails a
+  network without one (`no swing bus found`);
+- `../test_reliability_autotest.py` checks the recorded total, 1312 $
+  (gridlabd's autotest checks only that the run succeeds).
 
 ## Not ported
 
-None.
+These fault powerflow objects with `eventgen` objects, which needs the
+faults of `arras-powerflow` (`create_fault`, `fix_fault`, and
+`customer_interrupted` set by the solution, and a `fault_check` that
+accepts a reliability `eventgen`; `DESIGN.md` 16.8), and the deltamode
+ones also need deltamode (16.5). Port them, with their players and the
+asserted index values (`deterministic_*.csv`, `random_*.csv`,
+`*_within.player`, `*_fault_current_*.player`), when those exist:
+
+| File | Tests | Also needs |
+| ---- | ----- | ---------- |
+| `test_deterministic.glm` | manual faults of lines, fuses, and switches on the IEEE 37-node feeder; indices asserted | |
+| `test_deterministic_minTS.glm` | the same with a minimum time step | |
+| `test_eventgen_random.glm` | random faults on the IEEE 37-node feeder; indices asserted | gridlabd's random numbers |
+| `test_eventgen_random_minTS.glm` | the same with a minimum time step | gridlabd's random numbers |
+| `test_fault_current_4_node.glm` | fault currents on the IEEE 4-node feeder | fault currents |
+| `test_deltamode_deterministic_err.glm` | manual faults in deltamode (expected to fail) | deltamode |
+| `test_deltamode_random_err.glm` | random faults in deltamode (expected to fail) | deltamode |
+| `test_deltamode_eventgen_overrun_err.glm` | an event past the stop time in deltamode (expected to fail) | deltamode |
+
+The random autotests assert values that depend on gridlabd's random
+number sequences, which `eventgen` does not reproduce (16.6), so they
+would need new expected values.

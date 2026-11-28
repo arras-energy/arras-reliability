@@ -12,9 +12,10 @@ Without a gridlabd build, the reference is gridlabd's C++ source rather
 than `gridlabd --modhelp=json reliability` (decision 1.6).
 `extract_classes.py` reads the source and writes the classes it publishes
 to `data/gridlabd_classes.json`; `validate_classes.py` compares that file
-with the classes the package registers. Set `ORDER` in
-`extract_classes.py` to the source files that register classes, then run
-them from the repository root, with the package installed:
+with the classes the package registers. `ORDER` in `extract_classes.py`
+lists the source files that register classes (`metrics.cpp`,
+`eventgen.cpp`, `cost.cpp`, in `init()`'s order). Run them from the
+repository root, with the package installed:
 
 	python3 src/reliability/_validate/extract_classes.py GRIDLABD_DIR COMMIT > src/reliability/_validate/data/gridlabd_classes.json
 	python3 src/reliability/_validate/validate_classes.py [GRIDLABD_CLASSES_JSON]
@@ -27,7 +28,7 @@ runs it and checks that it finds only the differences recorded below.
 
 | Input | File | Basis |
 | ----- | ---- | ----- |
-| gridlabd classes | `data/gridlabd_classes.json` | TEMPLATE: written by hand for the example class `myclass`; replace with the output of `extract_classes.py` on [arras-energy/gridlabd](https://github.com/arras-energy/gridlabd) at the reference commit of `DESIGN.md`, and record the date, commit, files, and counts here. |
+| gridlabd classes | `data/gridlabd_classes.json` | `extract_classes.py` on [arras-energy/gridlabd](https://github.com/arras-energy/gridlabd) `master` at 076e78a6c16b2fbe472a31854f87bfee6deae5a9 (2026-08-16), extracted 2026-11-28: `module/reliability/metrics.cpp`, `eventgen.cpp`, `cost.cpp`; 3 classes, 23 properties (6, 15, 2) |
 | arras classes | the installed `reliability` package | `load()` into an empty `arras.model.Model` |
 
 ### Procedure
@@ -48,8 +49,12 @@ runs it and checks that it finds only the differences recorded below.
 
 ### Results
 
-TEMPLATE: 2026-11-28, the example class against its hand-written
-definition: **0 differences**. Replace with the results for the module.
+2026-11-28, `arras-reliability` against gridlabd 076e78a: **0
+differences** in the class order, pass configurations (including
+`AUTOLOCK`), readiness levels, and the properties' names, order, types,
+units, flags, keywords, and descriptions. gridlabd's source publishes no
+`PT_DEFAULT`, so no default is compared; the defaults that the `create()`
+functions set are checked by `../_test/test_reliability_module.py`.
 
 ### Known gaps
 

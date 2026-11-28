@@ -10,15 +10,17 @@ adds, moves, or deletes a file.
 1. `CLAUDE.md` — conventions and working rules
 2. `DESIGN.md` — decisions
 3. `src/reliability/__init__.py` — package docs, `load()`, the event handlers
-4. `src/reliability/myclass.py` — the pattern of a class module
-5. `src/reliability/_common.py` — shared helpers, and what comes from `arras._core`
+4. `src/reliability/eventgen.py` — the fault events and the functions it calls on faulted objects
+5. `src/reliability/_common.py` — shared helpers, `function()` (other modules' functions), and what comes from `arras._core`
 
 ## Task index
 
-- Add a class: `src/reliability/<class>.py` (from `myclass.py`), `CLASSES` in `src/reliability/__init__.py`, `MODULES` and `CLASSES` in `src/reliability/_test/test_reliability_module.py`, `ORDER` in `src/reliability/_validate/extract_classes.py`
+- Add a class: `src/reliability/<class>.py` (from `cost.py`), `CLASSES` in `src/reliability/__init__.py`, `MODULES` and `CLASSES` in `src/reliability/_test/test_reliability_module.py`, `ORDER` in `src/reliability/_validate/extract_classes.py`
 - Change a class's properties: the class module (`PROPERTIES`), its docstring, `src/reliability/_test/test_reliability_module.py` (`test_classes`), then run `src/reliability/_validate/validate_classes.py` and update `_validate/README.md` and `_test/test_validate_classes.py`
 - Add or change a global: `load()` in `src/reliability/__init__.py`, the package docstring, `test_load`
 - Change a C format, unit conversion, local time, or property value (`Prop`): `arras._core` in `arras-energy/arras`
+- Change the functions called on other modules' objects: `src/reliability/_common.py` (`function()`), `eventgen.py` and `metrics.py` docstrings, `DESIGN.md` 16.2, and, for powerflow objects, `arras-energy/arras-powerflow`
+- Test with faults: the stand-in module `faults` (`Link`, `Driver`) in `src/reliability/_test/conftest.py`
 - Port or change an autotest: `src/reliability/_test/data/` and its `README.md`; `src/reliability/_test/test_reliability_autotest.py`
 - Re-extract the gridlabd classes: `src/reliability/_validate/extract_classes.py` on a gridlabd checkout; `src/reliability/_validate/README.md`
 - Update docs: the docstrings (pdoc), `README.md` (its examples are doctests)
@@ -29,23 +31,26 @@ adds, moves, or deletes a file.
 | Path | Purpose | Notes |
 |---|---|---|
 | `src/reliability/__init__.py` | package docs, `load()`, `classes()`, the event handlers | pdoc landing page; entry point `reliability:load`; tested by `_test/test_reliability_module.py` |
-| `src/reliability/myclass.py` | `Myclass`: class `myclass` (example) | tested by `_test/test_reliability_module.py`, `test_reliability_autotest.py` |
+| `src/reliability/metrics.py` | `Metrics`: class `metrics` | tested by `_test/test_reliability_metrics.py`, `test_reliability_eventgen.py` |
+| `src/reliability/eventgen.py` | `Eventgen`: class `eventgen`; gridlabd's random distributions | tested by `_test/test_reliability_eventgen.py` |
+| `src/reliability/cost.py` | `Cost`: class `cost`; the cost globals | tested by `_test/test_reliability_cost.py`, `test_reliability_autotest.py` |
 | `src/reliability/_base.py` | `ReliabilityClass`: registration shared by the classes | private |
-| `src/reliability/_common.py` | messages, per-object state; names from `arras._core` | private; tested by `_test/test_reliability_module.py` |
+| `src/reliability/_common.py` | messages, catchall, per-object state, functions of other modules' objects; names from `arras._core` and `arras._values` | private; tested by `_test/test_reliability_module.py` |
 
 ## Tests and validation
 
 | Path | Purpose | Notes |
 |---|---|---|
 | `src/reliability/_test/README.md` | how to run the tests, what each checks | |
-| `src/reliability/_test/conftest.py` | registry reset, temporary folder, `helpers` fixture | |
+| `src/reliability/_test/conftest.py` | registry reset, temporary folder, `helpers` fixture, the stand-in module `faults` (`faults` fixture) | |
 | `src/reliability/_test/test_*.py` | tests | fast, no network |
 | `src/reliability/_test/data/README.md` | provenance of the ported autotests and their changes | |
-| `src/reliability/_test/data/test_*.glm` | gridlabd autotests ported to `arras` | curated; `*_err.glm` must fail |
+| `src/reliability/_test/data/test_*.glm` | gridlabd autotests ported to `arras` (1 file) | curated; `*_err.glm` must fail |
+| `src/reliability/_test/data/*.csv` | players of the ported autotests | curated |
 | `src/reliability/_validate/README.md` | class validation: inputs, procedure, results | |
 | `src/reliability/_validate/extract_classes.py` | extracts the published classes from gridlabd's C++ source | run by hand; tested by `_test/test_validate_classes.py` |
 | `src/reliability/_validate/validate_classes.py` | compares the classes with the extract | run by hand and by `_test/test_validate_classes.py` |
-| `src/reliability/_validate/data/gridlabd_classes.json` | classes extracted from gridlabd | generated by `extract_classes.py` (example: hand-written) |
+| `src/reliability/_validate/data/gridlabd_classes.json` | classes extracted from gridlabd 076e78a | generated by `extract_classes.py` |
 
 ## Repository
 
@@ -64,7 +69,7 @@ adds, moves, or deletes a file.
 | `LICENSE` | MIT | |
 | `.gitignore` | | |
 | `.gitattributes` | | |
-| `.github/workflows/validate.yaml` | CI: manifest, pylint, tests, coverage | also weekly; installs `arras-assert` for the autotests |
+| `.github/workflows/validate.yaml` | CI: manifest, pylint, tests, coverage | also weekly; installs `arras-assert`, `arras-powerflow`, and `arras-tape` for the tests |
 | `.github/workflows/deploy-pages.yml` | docs and coverage report to GitHub Pages | after Validation on `main` |
 | `.github/workflows/approved-issue.yaml` | closes new contributors' PRs without an approved issue | |
 | `.github/workflows/assign-issues.yaml` | assigns unassigned issues | |

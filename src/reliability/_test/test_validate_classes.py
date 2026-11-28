@@ -26,9 +26,8 @@ extract = _load("extract_classes")
 EXPECTED: list[str] = []
 """Differences recorded in `_validate/README.md` (none)"""
 
-COMMIT = "0000000000000000000000000000000000000000"
-"""gridlabd commit of `_validate/data/gridlabd_classes.json` (TEMPLATE: the
-example data has none; set the commit given to `extract_classes.py`)"""
+COMMIT = "076e78a6c16b2fbe472a31854f87bfee6deae5a9"
+"""gridlabd commit of `_validate/data/gridlabd_classes.json`"""
 
 def test_classes_match_gridlabd(capsys):
     assert validate.main() == len(EXPECTED)
@@ -43,29 +42,31 @@ def fixture_data():
 
 def test_source_recorded(data):
     assert data["source"]["commit"] == COMMIT
-    assert list(data["classes"]) == ["myclass"]
+    assert list(data["classes"]) == ["metrics", "eventgen", "cost"]
+    assert data["source"]["files"] == ["module/reliability/metrics.cpp",
+        "module/reliability/eventgen.cpp", "module/reliability/cost.cpp"]
 
 def test_differences_found(data):
     changed = copy.deepcopy(data)
     classes = changed["classes"]
-    myclass = classes["myclass"]
-    myclass["properties"][0]["type"] = "int32"
-    myclass["properties"][1]["description"] = "x"
-    myclass["trl"] = 1
-    myclass["passconfig"] = ["BOTTOMUP"]
-    status = next(p for p in myclass["properties"] if p["name"] == "status")
-    status["keywords"] = dict(reversed(list(status["keywords"].items())))
-    interval = next(p for p in myclass["properties"] if p["name"] == "interval")
+    cost = classes["cost"]
+    cost["properties"][0]["type"] = "int32"
+    cost["properties"][1]["description"] = "x"
+    cost["trl"] = 1
+    cost["passconfig"] = ["BOTTOMUP"]
+    kind = next(p for p in cost["properties"] if p["name"] == "type")
+    kind["keywords"] = dict(reversed(list(kind["keywords"].items())))
+    interval = next(p for p in classes["metrics"]["properties"] if p["name"] == "metric_interval")
     interval["default"] = "60 s"
-    classes["other"] = copy.deepcopy(myclass)
+    classes["other"] = copy.deepcopy(cost)
     diffs = validate.compare(changed)
-    assert diffs[0] == "classes: gridlabd ['myclass', 'other'], arras ['myclass']"
-    assert "myclass.value: type gridlabd 'int32', arras 'double'" in diffs
-    assert "myclass.step: description gridlabd 'x', arras 'the amount added to value at each interval'" in diffs
-    assert "myclass: trl gridlabd 1, arras 7" in diffs
-    assert "myclass: passconfig gridlabd ['BOTTOMUP'], arras ['BOTTOMUP', 'PRETOPDOWN']" in diffs
-    assert "myclass.interval: default gridlabd '60 s', arras '3600 s'" in diffs
-    assert any(x.startswith("myclass.status: keyword order gridlabd ") for x in diffs)
+    assert diffs[0] == "classes: gridlabd ['metrics', 'eventgen', 'cost', 'other'], arras ['metrics', 'eventgen', 'cost']"
+    assert "cost.total: type gridlabd 'int32', arras 'double'" in diffs
+    assert "cost.type: description gridlabd 'x', arras 'Type of costs incurred during outages'" in diffs
+    assert "cost: trl gridlabd 1, arras 7" in diffs
+    assert "cost: passconfig gridlabd ['BOTTOMUP'], arras ['AUTOLOCK']" in diffs
+    assert "metrics.metric_interval: default gridlabd '60 s', arras '0 s'" in diffs
+    assert any(x.startswith("cost.type: keyword order gridlabd ") for x in diffs)
 
 def test_same():
     assert validate._same("-1 s", "-1") # pylint: disable=protected-access

@@ -27,11 +27,15 @@ package on demand when a model loads the module (`arras` decision 6.17).
 
 Depends only on `arras` (`arras-energy/arras`): `arras.model`,
 `arras.module`, `arras.oclass`, `arras.runner`, `arras.exceptions`,
-`arras.exitcodes`, and the private `arras._core` (`arras` decision 1.16).
+`arras.exitcodes`, and the private `arras._core`, `arras._values`, and
+`arras._find` (`arras` decisions 1.15, 1.16, 1.18). It imports no other
+module package; it calls the functions that other modules' classes
+publish (`DESIGN.md` 16.2). The tests need `arras-assert`,
+`arras-powerflow`, and `arras-tape`.
 
 ## Core conventions
 
-- One module per class (`myclass.py` for class `myclass`), each with one
+- One module per class (`metrics.py` for class `metrics`), each with one
   public class derived from `_base.ReliabilityClass` whose `NAME` is the
   gridlabd class name; `PROPERTIES` lists the published properties in
   gridlabd's publication order; shared code in `_base.py` and `_common.py`
@@ -46,14 +50,18 @@ Depends only on `arras` (`arras-energy/arras`): `arras.model`,
 - Messages reproduce gridlabd's text; a change in a message or result is a
   difference from gridlabd: list it in the module docstring's numbered
   "Differences from gridlabd".
-- Errors raise `ReliabilityError` (an `arras.exceptions.ArrasException`).
+- Errors raise `ReliabilityError` (an `arras.exceptions.ArrasException`);
+  a `GL_THROW()` of a class function is `_common.Throw`, written as
+  gridlabd's catchall writes it (`DESIGN.md` 16.3).
 
 ## Build, test, docs
 
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install --upgrade pip && pip install -e . pytest pytest-cov
-pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert"
+pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
+  "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
+  "arras-tape @ git+https://github.com/arras-energy/arras-tape"
 pytest --cov
 python3 src/reliability/_validate/validate_classes.py
 python3 .github/check_manifest.py
@@ -70,10 +78,16 @@ weekly, because `arras` `main` changes without a push here.
 
 - The package imports the private `arras._core` (`DESIGN.md`, Known
   issues).
-- TEMPLATE: the example class `myclass`, its autotests, and the
-  hand-written `_validate/data/gridlabd_classes.json` are placeholders;
-  replace them with the module's classes, ported autotests, and an
-  extract of gridlabd's source.
+- `arras-powerflow` does not port faults yet, so `eventgen` cannot fault
+  powerflow objects and eight of gridlabd's nine autotests are not ported
+  (`DESIGN.md` 16.8). `metrics` and `eventgen` are tested with the
+  stand-in module `faults` of `_test/conftest.py`. Don't work around this
+  here; the faults belong in `arras-powerflow` (contract: `DESIGN.md`
+  16.2).
+- The functions of other modules' objects (`create_fault`,
+  `calc_metrics`, ...) are found through their packages' private behavior
+  tables (`_common.function()`, `DESIGN.md` 16.2).
+- Deltamode is not supported (`DESIGN.md` 16.5).
 
 ## Working rules
 
