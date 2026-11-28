@@ -3,7 +3,7 @@
   "repository": "https://github.com/arras-energy/gridlabd",
   "commit": "0000000000000000000000000000000000000000",
   "files": [
-   "module/mymodule/mymodule.cpp"
+   "module/reliability/reliability.cpp"
   ],
   "note": "TEMPLATE: hand-written for the example class myclass; replace with the output of extract_classes.py"
  },

@@ -1,18 +1,18 @@
 # pylint: disable=line-too-long
 # (the markdown tables in the docstring are kept one row per line)
-"""Arras Energy `mymodule` module
+"""Arras Energy `reliability` module
 
 TEMPLATE: replace this paragraph with what the module does, in the words
 of gridlabd's module documentation.
 
-The `mymodule` package implements the gridlabd `mymodule` module in
+The `reliability` package implements the gridlabd `reliability` module in
 Python for the `arras` engine. Its objects get their behavior from class
 event handlers in `arras.runner.Runner` simulations.
 
 Syntax
 ------
 
-    module mymodule {
+    module reliability {
         message_flags "[QUIET|WARNING|DEBUG|VERBOSE]";
     }
 
@@ -21,31 +21,31 @@ Classes
 
 | Class | Python class | Holds |
 | ----- | ------------ | ----- |
-| `myclass` | `mymodule.myclass.Myclass` | an example value that grows at each interval |
+| `myclass` | `reliability.myclass.Myclass` | an example value that grows at each interval |
 
 Globals
 -------
 
-- `mymodule::message_flags`: a `set {QUIET, WARNING, DEBUG, VERBOSE}` of
+- `reliability::message_flags`: a `set {QUIET, WARNING, DEBUG, VERBOSE}` of
   module message control flags.
 
 Description
 -----------
 
-Users load the module from GLM (`module mymodule;`) or with
-`arras.model.Model.load_module("mymodule")`. The package is an
+Users load the module from GLM (`module reliability;`) or with
+`arras.model.Model.load_module("reliability")`. The package is an
 `arras.modules` entry point (see `arras.model.MODULE_ENTRY_POINTS`), so
 when a model loads the module, `load()` is expected to:
 
 1. load the module in `arras.module.Module.registry`;
-2. register the classes of `CLASSES` for module `mymodule` in
+2. register the classes of `CLASSES` for module `reliability` in
    `arras.oclass.Class.registry` (unless they are registered already),
    with the properties, types, keywords, defaults, flags, descriptions,
    pass configuration, and technology readiness level that gridlabd
    publishes; and
-3. create the `mymodule::` globals in the model.
+3. create the `reliability::` globals in the model.
 
-Each class has the event handlers `on_EVENT "python:mymodule.EVENT"` for
+Each class has the event handlers `on_EVENT "python:reliability.EVENT"` for
 the events it handles; `init()` ... `finalize()` call the behavior that
 each class's module documents.
 
@@ -53,11 +53,11 @@ Examples
 --------
 
     >>> from arras import Model, Class
-    >>> import mymodule
+    >>> import reliability
     >>> Class.reset()
     >>> m = Model()
-    >>> m.read_glm("module mymodule;\\n")
-    >>> [oclass.name for oclass in mymodule.classes()]
+    >>> m.read_glm("module reliability;\\n")
+    >>> [oclass.name for oclass in reliability.classes()]
     ['myclass']
     >>> Class.reset()
 
@@ -66,7 +66,7 @@ Caveats
 
 - The objects get their behavior from class event handlers, so they work
   only in `arras.runner.Runner` simulations; calling the handlers outside
-  a run raises `MymoduleError`.
+  a run raises `ReliabilityError`.
 - See each class's module for its caveats and differences from gridlabd.
 
 Differences from gridlabd (as of gridlabd master 076e78a, 2026-08-16)
@@ -78,10 +78,10 @@ that remain.
 References
 ----------
 
-- `arras-energy/gridlabd`: `module/mymodule/` (`init.cpp` and the class
+- `arras-energy/gridlabd`: `module/reliability/` (`init.cpp` and the class
   files), `source/gridlabd.h` (`INIT_MMF()`, `gld_object`)
-- [Mymodule module](https://docs.gridlabd.us/index.html?owner=arras-energy&project=gridlabd&doc=/Module/Mymodule.md)
-  (`docs/Module/Mymodule.md`)
+- [Reliability module](https://docs.gridlabd.us/index.html?owner=arras-energy&project=gridlabd&doc=/Module/Reliability.md)
+  (`docs/Module/Reliability.md`)
 """
 
 from typing import Any
@@ -89,16 +89,16 @@ from typing import Any
 from arras.module import Module
 from arras.oclass import Class
 
-from ._common import MymoduleError, MODULE, runner
+from ._common import ReliabilityError, MODULE, runner
 from .myclass import Myclass
 
 CLASSES = (Myclass,)
 """Behavior of each class of the module, in gridlabd's registration order"""
 
 MESSAGE_FLAGS = {"QUIET": 0x00010000, "WARNING": 0x00020000, "DEBUG": 0x00040000, "VERBOSE": 0x00080000}
-"""Keywords of the `mymodule::message_flags` global (gridlabd `INIT_MMF()`)"""
+"""Keywords of the `reliability::message_flags` global (gridlabd `INIT_MMF()`)"""
 
-__all__ = ["MymoduleError", "Myclass", "load", "classes", "init", "precommit", "presync",
+__all__ = ["ReliabilityError", "Myclass", "load", "classes", "init", "precommit", "presync",
     "sync", "postsync", "commit", "finalize"]
 
 def load(model:Any) -> None:
@@ -137,7 +137,7 @@ def _behavior(model:Any, name:str) -> Any:
         if oclass.module == MODULE and oclass.name in _BY_NAME:
             return _BY_NAME[oclass.name]
         oclass = getattr(oclass, "parent", None)
-    raise MymoduleError(f"object '{name}' is not a {MODULE} object")
+    raise ReliabilityError(f"object '{name}' is not a {MODULE} object")
 
 def _call(event:str, name:str, t:int) -> Any:
     model = runner().model
@@ -148,8 +148,8 @@ def init(name:str, t:int) -> bool:
 
     Exceptions
     ----------
-    - `MymoduleError`: no simulation is running, or the object is not a
-      mymodule object
+    - `ReliabilityError`: no simulation is running, or the object is not a
+      reliability object
     """
     return _call("init", name, t)
 

@@ -2,7 +2,7 @@ Test data
 ---------
 
 TEMPLATE: the two files here are examples for the class `myclass`.
-Replace them with the autotests of gridlabd's `module/mymodule/autotest/`,
+Replace them with the autotests of gridlabd's `module/reliability/autotest/`,
 and record their provenance and changes below.
 
 ## Source
@@ -13,7 +13,7 @@ and record their provenance and changes below.
 | `test_myclass_err.glm` | example (not from gridlabd); must fail | |
 
 Ported from [arras-energy/gridlabd](https://github.com/arras-energy/gridlabd)
-`master` at 076e78a (2026-08-16), `module/mymodule/autotest/`, on
+`master` at 076e78a (2026-08-16), `module/reliability/autotest/`, on
 YYYY-MM-DD.
 
 ## Changes made for `arras`
@@ -24,7 +24,7 @@ Changes that the ported autotests commonly need (list those made):
   not dependencies of this package;
 - IANA time zones in place of gridlabd's POSIX ones;
 - `#on_exit` comparisons replaced by assertions in
-  `../test_mymodule_autotest.py`.
+  `../test_reliability_autotest.py`.
 
 ## Not ported
 

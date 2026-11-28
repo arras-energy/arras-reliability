@@ -1,4 +1,4 @@
-"""Fixtures for the `mymodule` module tests"""
+"""Fixtures for the `reliability` module tests"""
 
 import os
 import shutil
@@ -34,10 +34,10 @@ def copy_data(folder:str) -> None:
             shutil.copy(os.path.join(DATA, name), folder)
 
 def model(glm:str, start:str="2020-01-01 00:00:00", stop:str|None=None, timezone:str="UTC") -> Model:
-    """A model with a clock, the mymodule module, and GLM text"""
+    """A model with a clock, the reliability module, and GLM text"""
     m = Model()
     m.read_glm(f"""clock {{ timezone "{timezone}"; starttime "{start}"; stoptime "{stop or start}"; }}
-module mymodule;
+module reliability;
 {glm}
 """)
     return m

@@ -7,12 +7,12 @@ dependencies = {file=["requirements.txt"]}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["mymodule*"]
+include = ["reliability*"]
 
 [project]
-name = "arras-mymodule"
+name = "arras-reliability"
 version = "0.0.0"
-description = "Arras Energy GridLAB-D mymodule module"
+description = "Arras Energy GridLAB-D reliability module"
 authors = [
     {name = "David P. Chassin <dchassin@eudoxys.com>"},
     ]
@@ -21,7 +21,7 @@ maintainers = [
     ]
 readme = "README.md"
 requires-python = "== 3.12.*"
-keywords = ["github","python","arras","gridlabd","mymodule"]
+keywords = ["github","python","arras","gridlabd","reliability"]
 license = "MIT"
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -31,28 +31,28 @@ classifiers = [
 dynamic=["dependencies"]
 
 [project.urls]
-Homepage = "https://github.com/arras-energy/arras-mymodule"
-Documentation = "https://arras-energy.github.io/arras-mymodule"
-Repository = "https://github.com/arras-energy/arras-mymodule.git"
-Issues = "https://github.com/arras-energy/arras-mymodule/issues"
+Homepage = "https://github.com/arras-energy/arras-reliability"
+Documentation = "https://arras-energy.github.io/arras-reliability"
+Repository = "https://github.com/arras-energy/arras-reliability.git"
+Issues = "https://github.com/arras-energy/arras-reliability/issues"
 
-# the gridlabd mymodule module (see arras.model.MODULE_ENTRY_POINTS)
+# the gridlabd reliability module (see arras.model.MODULE_ENTRY_POINTS)
 [project.entry-points."arras.modules"]
-mymodule = "mymodule:load"
+reliability = "reliability:load"
 
 [tool.pytest.ini_options]
-testpaths = ["src/mymodule/_test"]
+testpaths = ["src/reliability/_test"]
 
 # Test coverage (CI runs `pytest --cov`; needs pytest-cov)
 [tool.coverage.run]
-source_pkgs = ["mymodule"]
-omit = ["*/mymodule/_test/*", "*/mymodule/_validate/*"]
+source_pkgs = ["reliability"]
+omit = ["*/reliability/_test/*", "*/reliability/_validate/*"]
 branch = true
 relative_files = true
 
 [tool.coverage.paths]
 # CI installs non-editable: report site-packages files as the source tree
-source = ["src/mymodule/","*/site-packages/mymodule/"]
+source = ["src/reliability/","*/site-packages/reliability/"]
 
 [tool.coverage.report]
 show_missing = true

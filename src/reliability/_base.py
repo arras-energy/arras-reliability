@@ -1,13 +1,13 @@
-"""@private Registration shared by the mymodule classes"""
+"""@private Registration shared by the reliability classes"""
 
 from typing import Any
 
 from ._common import MODULE
 
 EVENTS = ("init", "precommit", "presync", "sync", "postsync", "commit", "finalize")
-"""Event handlers a class may have; each calls `mymodule.EVENT`"""
+"""Event handlers a class may have; each calls `reliability.EVENT`"""
 
-class MymoduleClass: # pylint: disable=too-few-public-methods
+class ReliabilityClass: # pylint: disable=too-few-public-methods
     """Base of the class behaviors: registration from class attributes
 
     Subclasses set `NAME`, `PASSCONFIG`, `TRL`, `PROPERTIES`, and `EVENTS`

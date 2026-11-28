@@ -1,13 +1,13 @@
 # pylint: disable=line-too-long
-"""Compare the classes that the `mymodule` package registers with the classes
-that gridlabd's `module/mymodule` publishes
+"""Compare the classes that the `reliability` package registers with the classes
+that gridlabd's `module/reliability` publishes
 
-Usage: python3 src/mymodule/_validate/validate_classes.py [GRIDLABD_CLASSES_JSON]
+Usage: python3 src/reliability/_validate/validate_classes.py [GRIDLABD_CLASSES_JSON]
 
 Reads the classes extracted from gridlabd's C++ source by
 `extract_classes.py` (default `data/gridlabd_classes.json`, see
-`README.md`), loads the `mymodule` module into an empty `arras.model.Model`,
-and compares, for each class of module `mymodule`: the class order, the pass
+`README.md`), loads the `reliability` module into an empty `arras.model.Model`,
+and compares, for each class of module `reliability`: the class order, the pass
 configuration, the technology readiness level, and each property's name,
 order, type, unit, flags (other than `CHARSET`, which `arras` sets for
 sets of single-character keywords), keywords (names and values, and their
@@ -47,19 +47,19 @@ def _same(theirs:object, ours:object) -> bool:
 
 def compare(data:dict) -> list[str]:
     """Differences between the extracted gridlabd classes `data` and the
-    registered classes of module `mymodule`, one line each"""
+    registered classes of module `reliability`, one line each"""
     # pylint: disable=too-many-locals,too-many-branches,import-outside-toplevel
-    import mymodule
+    import reliability
     Class.reset()
-    Model().load_module("mymodule")
+    Model().load_module("reliability")
     diffs = []
     expected = list(data["classes"])
-    actual = [oclass.name for oclass in mymodule.classes()]
+    actual = [oclass.name for oclass in reliability.classes()]
     if expected != actual:
         diffs.append(f"classes: gridlabd {expected}, arras {actual}")
     for name in expected:
         info = data["classes"][name]
-        oclass = Class.find(name, module="mymodule")
+        oclass = Class.find(name, module="reliability")
         if oclass is None:
             continue
         passconfig = sorted(key for key, bit in PASSCONFIG.items() if bit and oclass.passconfig & bit == bit)

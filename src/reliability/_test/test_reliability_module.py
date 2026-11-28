@@ -1,4 +1,4 @@
-"""The `mymodule` package: docstrings, registration, classes, globals, and
+"""The `reliability` package: docstrings, registration, classes, globals, and
 event handlers"""
 
 import os
@@ -7,14 +7,14 @@ import importlib
 
 import pytest
 
-import mymodule
-from mymodule import _common
+import reliability
+from reliability import _common
 from arras.oclass import Class
 from arras.module import Module
 from arras.model import Model
 from arras import exitcodes
 
-MODULES = ["mymodule", "mymodule.myclass"]
+MODULES = ["reliability", "reliability.myclass"]
 """Modules whose docstring examples are tested (add each class module)"""
 
 CLASSES = ["myclass"]
@@ -40,24 +40,24 @@ def test_readme():
     assert result.failed == 0 and result.attempted > 0
 
 def test_load():
-    """GLM `module mymodule;` registers the module, its classes in
+    """GLM `module reliability;` registers the module, its classes in
     gridlabd's order, and its globals, once per process"""
     m = Model()
-    m.read_glm("module mymodule;\n")
-    assert [x.name for x in mymodule.classes()] == CLASSES
-    assert Module.find("mymodule") is not None
-    assert m.globals.isdefined("mymodule::message_flags")
+    m.read_glm("module reliability;\n")
+    assert [x.name for x in reliability.classes()] == CLASSES
+    assert Module.find("reliability") is not None
+    assert m.globals.isdefined("reliability::message_flags")
     second = Model()
-    second.read_glm("module mymodule;\n")
-    assert [x.name for x in mymodule.classes()] == CLASSES
+    second.read_glm("module reliability;\n")
+    assert [x.name for x in reliability.classes()] == CLASSES
 
 def test_classes():
     """Class properties, defaults, keywords, pass configurations, and
     readiness levels follow gridlabd's source (the full comparison is
     `test_validate_classes.py`; check here the defaults that `create()`
     sets, which the validation cannot see)"""
-    Model().read_glm("module mymodule;\n")
-    myclass = Class.find("myclass", module="mymodule")
+    Model().read_glm("module reliability;\n")
+    myclass = Class.find("myclass", module="reliability")
     assert [p.name for p in myclass.properties()] == ["value", "step", "interval", "status"]
     assert myclass.find_property("interval").unit == "s"
     assert myclass.find_property("interval").default == "3600 s"
@@ -66,14 +66,14 @@ def test_classes():
 
 def test_outside_run():
     """Handlers work only during a run"""
-    with pytest.raises(mymodule.MymoduleError):
-        mymodule.sync("x", 0)
+    with pytest.raises(reliability.ReliabilityError):
+        reliability.sync("x", 0)
 
 def test_not_module_object(helpers):
-    """A mymodule handler on another module's object fails the run"""
-    runner = helpers.run('class test { double x; }\nobject test { name "t"; on_sync "python:mymodule.sync"; }')
+    """A reliability handler on another module's object fails the run"""
+    runner = helpers.run('class test { double x; }\nobject test { name "t"; on_sync "python:reliability.sync"; }')
     assert runner.returncode == exitcodes.RUNERR
-    assert "is not a mymodule object" in runner.stderr[-1]
+    assert "is not a reliability object" in runner.stderr[-1]
 
 def test_myclass_steps(helpers):
     """`value` grows by `step` at each `interval`"""

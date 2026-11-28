@@ -14,7 +14,7 @@ A `myclass` object adds `step` to `value` every `interval` seconds of an
 Syntax
 ------
 
-    module mymodule;
+    module reliability;
     object myclass {
         value <decimal> W;
         step <decimal> W;
@@ -52,7 +52,7 @@ Examples
     >>> Class.reset()
     >>> m = Model()
     >>> m.read_glm('''clock { timezone "UTC"; starttime "2020-01-01 00:00:00"; stoptime "2020-01-01 03:00:00"; }
-    ... module mymodule;
+    ... module reliability;
     ... object myclass { name "c1"; step 2.5 W; }
     ... ''')
     >>> Runner(model=m).returncode
@@ -76,16 +76,16 @@ that replaces it here, numbered (`arras` decision 1.4).
 References
 ----------
 
-- `arras-energy/gridlabd`: `module/mymodule/myclass.cpp`, `myclass.h`
+- `arras-energy/gridlabd`: `module/reliability/myclass.cpp`, `myclass.h`
   (replace with the source files of the class)
 """
 
 from typing import Any
 
-from ._base import MymoduleClass, prop, keywords
+from ._base import ReliabilityClass, prop, keywords
 from ._common import TRL_PROTOTYPE, gl_error, get_state, set_state, to_double
 
-class Myclass(MymoduleClass):
+class Myclass(ReliabilityClass):
     """Behavior of class `myclass`"""
 
     NAME = "myclass"

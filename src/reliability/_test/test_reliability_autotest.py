@@ -1,7 +1,7 @@
-"""The gridlabd `mymodule` module autotests, ported to `arras`
+"""The gridlabd `reliability` module autotests, ported to `arras`
 
 Each GLM file in `data/` is a gridlabd autotest from
-`module/mymodule/autotest/` with the changes listed in `data/README.md`.
+`module/reliability/autotest/` with the changes listed in `data/README.md`.
 Files whose name ends in `_err` must fail with the exit code and first
 error of `ERRORS`; the others must succeed without errors. Each runs in its
 own empty folder, with the data copied there.

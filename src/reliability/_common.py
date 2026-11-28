@@ -1,4 +1,4 @@
-"""@private Helpers shared by the mymodule classes
+"""@private Helpers shared by the reliability classes
 
 Runner access and messages (gridlabd `gl_error()`, `gl_warning()`, ...),
 technology readiness levels, and the state that each object keeps between
@@ -20,15 +20,15 @@ from arras.exceptions import ArrasException
 from arras._core import TS_ZERO, TS_NEVER, TS_INVALID, to_double
 # pylint: enable=unused-import
 
-MODULE = "mymodule"
+MODULE = "reliability"
 """Module name"""
 
 TRL_UNKNOWN, TRL_PRINCIPLE, TRL_CONCEPT, TRL_PROOF, TRL_STANDALONE, TRL_INTEGRATED, \
     TRL_DEMONSTRATED, TRL_PROTOTYPE, TRL_QUALIFIED, TRL_PROVEN = range(10)
 """Technology readiness levels (gridlabd `TECHNOLOGYREADINESSLEVEL`)"""
 
-class MymoduleError(ArrasException):
-    """Mymodule module error"""
+class ReliabilityError(ArrasException):
+    """Reliability module error"""
 
 #
 # Runner access and messages
@@ -38,12 +38,12 @@ def runner() -> Any:
 
     Exceptions
     ----------
-    - `MymoduleError`: no simulation is running in the calling thread
+    - `ReliabilityError`: no simulation is running in the calling thread
     """
     from arras.runner import Runner # pylint: disable=import-outside-toplevel
     current = Runner.current()
     if current is None:
-        raise MymoduleError(f"{MODULE} handlers run only during an arras.runner.Runner simulation")
+        raise ReliabilityError(f"{MODULE} handlers run only during an arras.runner.Runner simulation")
     return current
 
 def gl_error(message:str) -> None:
