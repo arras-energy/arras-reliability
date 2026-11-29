@@ -3,7 +3,7 @@ all: docs test
 # documentation, as the Documentation workflow builds it (pdoc reads the docstrings)
 docs: .venv
 	.venv/bin/python3 -m pip install --upgrade pdoc .
-	.venv/bin/pdoc mymodule -o $@
+	.venv/bin/pdoc reliability -o $@
 
 # fast tests with coverage (settings in pyproject.toml)
 test: .venv

@@ -1,11 +1,11 @@
-# Contributing to arras-mymodule
+# Contributing to arras-reliability
 
-Thank you for your interest in contributing to `arras-mymodule`, the
-gridlabd `mymodule` module of [Arras Energy](https://www.arras.energy/). This guide explains
+Thank you for your interest in contributing to `arras-reliability`, the
+gridlabd `reliability` module of [Arras Energy](https://www.arras.energy/). This guide explains
 how to report problems, propose changes, and submit pull requests.
 
 Read the [README](README.md) for what the package does, and the
-[documentation](https://arras-energy.github.io/arras-mymodule) for how to use it.
+[documentation](https://arras-energy.github.io/arras-reliability) for how to use it.
 Maintainers and AI assistants should also read [CLAUDE.md](CLAUDE.md),
 [DESIGN.md](DESIGN.md), and [MANIFEST.md](MANIFEST.md).
 
@@ -29,11 +29,11 @@ documentation. These GitHub guides may help:
 ### Create a new issue
 
 If you find a problem or want a change, first
-[search the existing issues](https://github.com/arras-energy/arras-mymodule/issues).
+[search the existing issues](https://github.com/arras-energy/arras-reliability/issues).
 If no issue covers it, open a new one. Include:
 
 - what you did (the GLM model or Python code, with the `arras` and
-  `arras-mymodule` versions from `pip show arras arras-mymodule`);
+  `arras-reliability` versions from `pip show arras arras-reliability`);
 - what you expected and what happened instead (full error output), and
   what gridlabd does with the same model, if you know.
 
@@ -44,7 +44,7 @@ adds the `approved` label to it. Approval means the maintainers agree the
 change is wanted and how it should be done. Discuss the approach in the
 issue before writing code; ask there if anything is unclear.
 
-Browse [approved open issues](https://github.com/arras-energy/arras-mymodule/issues?q=is%3Aissue+is%3Aopen+label%3Aapproved)
+Browse [approved open issues](https://github.com/arras-energy/arras-reliability/issues?q=is%3Aissue+is%3Aopen+label%3Aapproved)
 to find something to work on, and comment on the issue to say you are
 taking it.
 
@@ -76,7 +76,7 @@ taking it.
 3. Make your changes. Follow the conventions in [CLAUDE.md](CLAUDE.md) and
    the decisions in [DESIGN.md](DESIGN.md); match the existing code style and
    don't reformat code you aren't changing.
-4. Add or update tests in `src/mymodule/_test/` and run them:
+4. Add or update tests in `src/reliability/_test/` and run them:
 
        pytest
 
@@ -86,7 +86,7 @@ taking it.
 6. If you add, move, or delete files, update [MANIFEST.md](MANIFEST.md) and
    run `python .github/check_manifest.py`.
 7. Don't commit generated output. Changes to the ported autotests in
-   `src/mymodule/_test/data/` must be listed in its README.
+   `src/reliability/_test/data/` must be listed in its README.
 8. A change that needs a change in `arras` goes to
    [arras-energy/arras](https://github.com/arras-energy/arras) first.
 
@@ -112,7 +112,7 @@ conversations resolved as you address them. If the branch falls behind
 
 Congratulations, and thank you. Once merged, your change is installable
 from `main` with
-`pip install "arras-mymodule @ git+https://github.com/arras-energy/arras-mymodule"`
+`pip install "arras-reliability @ git+https://github.com/arras-energy/arras-reliability"`
 (and by `arras` when it installs the module), and appears in the next
 tagged release.
 

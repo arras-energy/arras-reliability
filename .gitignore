@@ -6,3 +6,6 @@ build/
 coverage.xml
 htmlcov/
 .pytest_cache/
+
+# pdoc output (make docs)
+docs/

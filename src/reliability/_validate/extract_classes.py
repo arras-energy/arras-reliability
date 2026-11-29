@@ -1,12 +1,12 @@
 # pylint: disable=line-too-long
-"""Extract the classes that gridlabd's `module/mymodule` publishes from its C++
+"""Extract the classes that gridlabd's `module/reliability` publishes from its C++
 source
 
-Usage: python3 src/mymodule/_validate/extract_classes.py GRIDLABD_DIR [COMMIT] > src/mymodule/_validate/data/gridlabd_classes.json
+Usage: python3 src/reliability/_validate/extract_classes.py GRIDLABD_DIR [COMMIT] > src/reliability/_validate/data/gridlabd_classes.json
 
-Reads `GRIDLABD_DIR/module/mymodule/*.cpp` and `*.h` (a checkout of
+Reads `GRIDLABD_DIR/module/reliability/*.cpp` and `*.h` (a checkout of
 [arras-energy/gridlabd](https://github.com/arras-energy/gridlabd)) and
-writes JSON with, for each class that `mymodule.cpp`'s `init()` registers, in
+writes JSON with, for each class that `reliability.cpp`'s `init()` registers, in
 registration order: the pass configuration, the technology readiness
 level, and the properties in publication order (from `gl_publish_variable()`
 and `PUBLISH_STRUCT()`), each with its type, unit, flags, keywords (names
@@ -14,7 +14,7 @@ and values, the values resolved from the module's `enum` and `#define`
 constants), default, and description. `COMMIT` (optional) is recorded as
 the source version.
 
-The JSON stands in for `gridlabd --modhelp=json mymodule`, which
+The JSON stands in for `gridlabd --modhelp=json reliability`, which
 needs a gridlabd build (decision 1.6). `validate_classes.py` compares it with the
 classes the package registers.
 """
@@ -40,10 +40,10 @@ TRL = {"TRL_UNKNOWN": 0, "TRL_PRINCIPLE": 1, "TRL_CONCEPT": 2, "TRL_PROOF": 3,
     "TRL_QUALIFIED": 8, "TRL_PROVEN": 9}
 """Technology readiness levels (gridlabd `source/class.h`)"""
 
-MODULE = "mymodule"
+MODULE = "reliability"
 """gridlabd module folder (`module/MODULE/`)"""
 
-ORDER = ("mymodule.cpp",)
+ORDER = ("metrics.cpp", "eventgen.cpp", "cost.cpp")
 """Files in the order `init()` (in `init.cpp` or `MODULE.cpp`) registers
 their classes; list each file that calls `gl_register_class()` or
 `gld_class::create()`"""

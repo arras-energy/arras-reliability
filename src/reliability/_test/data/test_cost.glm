@@ -1,0 +1,34 @@
+// reliability/test_cost.glm
+
+module powerflow;
+module reliability;
+module tape;
+
+
+clock 
+{
+    timezone "America/Los_Angeles";
+    starttime "2020-07-01 00:00:00";
+    stoptime "2020-07-31 00:00:00";
+}
+
+object triplex_meter
+{
+    phases "AS";
+    nominal_voltage "120 V";
+    bustype SWING;
+    object player
+    {
+        file "test_cost_outage.csv";
+        property "customer_interrupted";
+    };
+    object cost
+    {
+        object recorder
+        {
+            file "test_cost_total.csv";
+            property "total";
+            interval -1;
+        };
+    };
+}
