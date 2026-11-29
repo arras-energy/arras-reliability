@@ -10,5 +10,5 @@
 
 - [x] The classes `metrics`, `eventgen`, `cost` and the module's globals (`src/reliability/`)
 - [x] Every gridlabd autotest of `module/reliability/autotest/` ported, or listed as not ported with the reason (`src/reliability/_test/data/README.md`)
-- [ ] Port the remaining autotests once `arras-powerflow` ports faults: `create_fault`, `fix_fault`, `clear_fault` on links (the contract of `DESIGN.md` 16.2), `customer_interrupted` set by the solution, and a `fault_check` that accepts a reliability `eventgen` (needs a change in `arras-energy/arras-powerflow`)
+- [ ] Port the remaining autotests once `arras-powerflow` ports faults: `create_fault`, `fix_fault`, `clear_fault` on links (the contract of `DESIGN.md` 16.2), `customer_interrupted` set by the solution, and a `fault_check` that accepts a reliability `eventgen` (arras-energy/arras-powerflow#7, #8, #9)
 - [ ] Deltamode (`enable_subsecond_models`, the module's deltamode functions), when `arras` supports deltamode

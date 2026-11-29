@@ -138,7 +138,7 @@ graph LR
 |---|---|
 | `arras` | ✔ `arras-energy/arras` `main`, with `arras._core` (`arras` decision 1.16), `Runner.setexitcode()` (2.14), and `Model.module_installer` (6.17) |
 | `arras-assert`, `arras-tape` | test only: the ported autotests load `module assert;` and `module tape;` (1.3) |
-| `arras-powerflow` | test only (1.3): `power_metrics` and the meters; faults (`create_fault`, `fix_fault`, `clear_fault` on links, `customer_interrupted` and `customer_interrupted_secondary` set by the solution) are not ported there yet, and its `fault_check` rejects an `eventgen` object as `eventgen_object` (it asks `powerflow._common.isa()`, which answers for powerflow classes only), so models that fault powerflow objects fail; to be filed in `arras-energy/arras-powerflow` |
+| `arras-powerflow` | test only (1.3): `power_metrics` and the meters; faults (`create_fault`, `fix_fault`, `clear_fault` on links, `customer_interrupted` and `customer_interrupted_secondary` set by the solution) are not ported there yet, and its `fault_check` rejects an `eventgen` object as `eventgen_object` (it asks `powerflow._common.isa()`, which answers for powerflow classes only), so models that fault powerflow objects fail; filed as arras-energy/arras-powerflow#7 (`fault_check`), #8 (fault functions), #9 (`customer_interrupted`) |
 | `arras._find`, `arras._values` | ✔ (`arras` decisions 1.15, 1.18): customer and target groups, property values |
 | third-party packages | none |
 | `gridlabd` install | not needed; the validation reads gridlabd's source through the committed extract (1.6) |

@@ -189,7 +189,7 @@ Caveats
   `customer_interrupted`, and its `fault_check` does not accept an
   `eventgen` object as `eventgen_object` (it asks whether the object is a
   powerflow `eventgen`). Models that fault powerflow objects fail until
-  it does.
+  it does (arras-energy/arras-powerflow#7, #8, #9).
 - Random times come from a generator per object seeded by `randomseed`
   and the object's id, so they differ from gridlabd's.
 

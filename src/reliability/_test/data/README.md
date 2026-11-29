@@ -34,7 +34,8 @@ Ported from [arras-energy/gridlabd](https://github.com/arras-energy/gridlabd)
 These fault powerflow objects with `eventgen` objects, which needs the
 faults of `arras-powerflow` (`create_fault`, `fix_fault`, and
 `customer_interrupted` set by the solution, and a `fault_check` that
-accepts a reliability `eventgen`; `DESIGN.md` 16.8), and the deltamode
+accepts a reliability `eventgen`; `DESIGN.md` 16.8;
+arras-energy/arras-powerflow#7, #8, #9), and the deltamode
 ones also need deltamode (16.5). Port them, with their players and the
 asserted index values (`deterministic_*.csv`, `random_*.csv`,
 `*_within.player`, `*_fault_current_*.player`), when those exist:

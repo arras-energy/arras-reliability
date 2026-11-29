@@ -83,7 +83,7 @@ weekly, because `arras` `main` changes without a push here.
   (`DESIGN.md` 16.8). `metrics` and `eventgen` are tested with the
   stand-in module `faults` of `_test/conftest.py`. Don't work around this
   here; the faults belong in `arras-powerflow` (contract: `DESIGN.md`
-  16.2).
+  16.2; arras-energy/arras-powerflow#7, #8, #9).
 - The functions of other modules' objects (`create_fault`,
   `calc_metrics`, ...) are found through their packages' private behavior
   tables (`_common.function()`, `DESIGN.md` 16.2).
