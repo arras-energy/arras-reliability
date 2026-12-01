@@ -4,6 +4,7 @@
 - [ ] Create the `approved` and `priority: *` labels and enable GitHub Pages (source: GitHub Actions)
 - [ ] `DESIGN.md`: purpose and the module's decisions (group 16 written; to be agreed)
 - [x] Class validation against gridlabd's source: 0 differences (`src/reliability/_validate/README.md`)
+- [x] Data dictionary `DATAMODEL.json` and its Mermaid diagrams `DATAMODEL.md`, maintained by `.github/datamodel.py` (decision 1.9, #3)
 - [ ] First release (`YEAR.MONTH.0`)
 
 # Module

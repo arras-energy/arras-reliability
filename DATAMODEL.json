@@ -1,0 +1,664 @@
+{
+  "module": "reliability",
+  "generator": ".github/datamodel.py",
+  "globals": {
+    "reliability::message_flags": {
+      "type": "set",
+      "unit": null,
+      "keywords": {
+        "QUIET": 65536,
+        "WARNING": 131072,
+        "DEBUG": 262144,
+        "VERBOSE": 524288
+      },
+      "access": "PUBLIC",
+      "default": "",
+      "description": "module message control flags"
+    },
+    "reliability::enable_subsecond_models": {
+      "type": "bool",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "FALSE",
+      "description": "Flag to enable deltamode functionality in the reliability module"
+    },
+    "reliability::maximum_event_length": {
+      "type": "double",
+      "unit": "s",
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+432000 s",
+      "description": "Maximum duration of any faulting event"
+    },
+    "reliability::report_event_log": {
+      "type": "bool",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "TRUE",
+      "description": "Should the metrics object dump a logfile?"
+    },
+    "reliability::deltamode_timestep": {
+      "type": "int32",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "10000000",
+      "description": "Default timestep for reliability deltamode operations"
+    },
+    "reliability::FOOD_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+8",
+      "description": "Value for 'FOOD' delay time (h)"
+    },
+    "reliability::FOOD_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+72",
+      "description": "Value for 'FOOD' fixed cost ($)"
+    },
+    "reliability::FOOD_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'FOOD' variable cost ($/h)"
+    },
+    "reliability::WATER_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+1",
+      "description": "Value for 'WATER' delay time (h)"
+    },
+    "reliability::WATER_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'WATER' fixed cost ($)"
+    },
+    "reliability::WATER_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+6.25",
+      "description": "Value for 'WATER' variable cost ($/h)"
+    },
+    "reliability::SEPTIC_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+24",
+      "description": "Value for 'SEPTIC' delay time (h)"
+    },
+    "reliability::SEPTIC_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+1492",
+      "description": "Value for 'SEPTIC' fixed cost ($)"
+    },
+    "reliability::SEPTIC_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'SEPTIC' variable cost ($/h)"
+    },
+    "reliability::GEN_BASIC_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'GEN_BASIC' delay time (h)"
+    },
+    "reliability::GEN_BASIC_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+4000",
+      "description": "Value for 'GEN_BASIC' fixed cost ($)"
+    },
+    "reliability::GEN_BASIC_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+39",
+      "description": "Value for 'GEN_BASIC' variable cost ($/h)"
+    },
+    "reliability::GEN_COMFORT_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'GEN_COMFORT' delay time (h)"
+    },
+    "reliability::GEN_COMFORT_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+4000",
+      "description": "Value for 'GEN_COMFORT' fixed cost ($)"
+    },
+    "reliability::GEN_COMFORT_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+83",
+      "description": "Value for 'GEN_COMFORT' variable cost ($/h)"
+    },
+    "reliability::GEN_ALL_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'GEN_ALL' delay time (h)"
+    },
+    "reliability::GEN_ALL_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+8000",
+      "description": "Value for 'GEN_ALL' fixed cost ($)"
+    },
+    "reliability::GEN_ALL_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+222",
+      "description": "Value for 'GEN_ALL' variable cost ($/h)"
+    },
+    "reliability::LODGING_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+48",
+      "description": "Value for 'LODGING' delay time (h)"
+    },
+    "reliability::LODGING_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'LODGING' fixed cost ($)"
+    },
+    "reliability::LODGING_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+12.5",
+      "description": "Value for 'LODGING' variable cost ($/h)"
+    },
+    "reliability::BUSINESS_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+72",
+      "description": "Value for 'BUSINESS' delay time (h)"
+    },
+    "reliability::BUSINESS_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'BUSINESS' fixed cost ($)"
+    },
+    "reliability::BUSINESS_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+10",
+      "description": "Value for 'BUSINESS' variable cost ($/h)"
+    },
+    "reliability::ELDERCARE_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+24",
+      "description": "Value for 'ELDERCARE' delay time (h)"
+    },
+    "reliability::ELDERCARE_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'ELDERCARE' fixed cost ($)"
+    },
+    "reliability::ELDERCARE_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+12.5",
+      "description": "Value for 'ELDERCARE' variable cost ($/h)"
+    },
+    "reliability::HEATING_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+1",
+      "description": "Value for 'HEATING' delay time (h)"
+    },
+    "reliability::HEATING_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+100",
+      "description": "Value for 'HEATING' fixed cost ($)"
+    },
+    "reliability::HEATING_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+2",
+      "description": "Value for 'HEATING' variable cost ($/h)"
+    },
+    "reliability::COOKING_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+12",
+      "description": "Value for 'COOKING' delay time (h)"
+    },
+    "reliability::COOKING_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+100",
+      "description": "Value for 'COOKING' fixed cost ($)"
+    },
+    "reliability::COOKING_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+1.5",
+      "description": "Value for 'COOKING' variable cost ($/h)"
+    },
+    "reliability::LIGHTS_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'LIGHTS' delay time (h)"
+    },
+    "reliability::LIGHTS_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+100",
+      "description": "Value for 'LIGHTS' fixed cost ($)"
+    },
+    "reliability::LIGHTS_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+1.5",
+      "description": "Value for 'LIGHTS' variable cost ($/h)"
+    },
+    "reliability::WAGES_delay_time[h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+48",
+      "description": "Value for 'WAGES' delay time (h)"
+    },
+    "reliability::WAGES_fixed_cost[$]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+0",
+      "description": "Value for 'WAGES' fixed cost ($)"
+    },
+    "reliability::WAGES_variable_cost[$/h]": {
+      "type": "double",
+      "unit": null,
+      "keywords": {},
+      "access": "PUBLIC",
+      "default": "+12",
+      "description": "Value for 'WAGES' variable cost ($/h)"
+    }
+  },
+  "classes": {
+    "metrics": {
+      "parent": null,
+      "python": "reliability.metrics.Metrics",
+      "summary": "Reliability metrics (class `metrics`)",
+      "passconfig": [
+        "POSTTOPDOWN",
+        "AUTOLOCK"
+      ],
+      "trl": 6,
+      "events": {
+        "init": "python:reliability.init",
+        "postsync": "python:reliability.postsync"
+      },
+      "properties": {
+        "report_file": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "customer_group": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "module_metrics_object": {
+          "type": "object",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": null,
+          "description": null,
+          "references": [
+            "powerflow:power_metrics"
+          ]
+        },
+        "metrics_of_interest": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "metric_interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0 s",
+          "description": null
+        },
+        "report_interval": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "31536000 s",
+          "description": null
+        }
+      }
+    },
+    "eventgen": {
+      "parent": null,
+      "python": "reliability.eventgen.Eventgen",
+      "summary": "Event generator (class `eventgen`)",
+      "passconfig": [
+        "PRETOPDOWN",
+        "POSTTOPDOWN",
+        "AUTOLOCK"
+      ],
+      "trl": 6,
+      "events": {
+        "init": "python:reliability.init",
+        "presync": "python:reliability.presync",
+        "postsync": "python:reliability.postsync"
+      },
+      "properties": {
+        "target_group": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "fault_type": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "failure_dist": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "TRIANGLE": 10,
+            "BETA": 9,
+            "GAMMA": 8,
+            "WEIBULL": 7,
+            "RAYLEIGH": 6,
+            "EXPONENTIAL": 5,
+            "PARETO": 4,
+            "BERNOULLI": 3,
+            "LOGNORMAL": 2,
+            "NORMAL": 1,
+            "UNIFORM": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "EXPONENTIAL",
+          "description": null
+        },
+        "restoration_dist": {
+          "type": "enumeration",
+          "unit": null,
+          "keywords": {
+            "TRIANGLE": 10,
+            "BETA": 9,
+            "GAMMA": 8,
+            "WEIBULL": 7,
+            "RAYLEIGH": 6,
+            "EXPONENTIAL": 5,
+            "PARETO": 4,
+            "BERNOULLI": 3,
+            "LOGNORMAL": 2,
+            "NORMAL": 1,
+            "UNIFORM": 0
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "PARETO",
+          "description": null
+        },
+        "failure_dist_param_1": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "3.8580246913580245e-07",
+          "description": null
+        },
+        "failure_dist_param_2": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "0",
+          "description": null
+        },
+        "restoration_dist_param_1": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "1",
+          "description": null
+        },
+        "restoration_dist_param_2": {
+          "type": "double",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "1.00027785496",
+          "description": null
+        },
+        "manual_outages": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": null
+        },
+        "max_outage_length": {
+          "type": "double",
+          "unit": "s",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "432000 s",
+          "description": null
+        },
+        "max_simultaneous_faults": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "-1",
+          "description": null
+        },
+        "controlled_switch": {
+          "type": "char256",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "Name of a switch to manually fault/un-fault"
+        },
+        "switch_state": {
+          "type": "int32",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "1",
+          "description": "Current state (1=closed, 0=open) for the controlled switch"
+        },
+        "external_fault_event": {
+          "type": "char1024",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "",
+          "description": "This variable is populated from external programs with a fault they would like to add/remove to the system."
+        },
+        "use_external_faults": {
+          "type": "bool",
+          "unit": null,
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "FALSE",
+          "description": "Boolean to let the object know to check for faults messages from an external source."
+        }
+      }
+    },
+    "cost": {
+      "parent": null,
+      "python": "reliability.cost.Cost",
+      "summary": "Outage cost (class `cost`)",
+      "passconfig": [
+        "AUTOLOCK"
+      ],
+      "trl": 7,
+      "events": {
+        "init": "python:reliability.init",
+        "commit": "python:reliability.commit"
+      },
+      "properties": {
+        "total": {
+          "type": "double",
+          "unit": "$",
+          "keywords": {},
+          "access": "PUBLIC",
+          "flags": [
+            "OUTPUT"
+          ],
+          "default": "0 $",
+          "description": "Total cost of outages"
+        },
+        "type": {
+          "type": "set",
+          "unit": null,
+          "keywords": {
+            "WAGES": 4096,
+            "LIGHTS": 2048,
+            "COOKING": 1024,
+            "HEATING": 512,
+            "ELDERCARE": 256,
+            "BUSINESS": 128,
+            "LODGING": 64,
+            "GEN_ALL": 32,
+            "GEN_COMFORT": 16,
+            "GEN_BASIC": 8,
+            "SEPTIC": 4,
+            "WATER": 2,
+            "FOOD": 1
+          },
+          "access": "PUBLIC",
+          "flags": [],
+          "default": "FOOD|HEATING|COOKING|LIGHTS",
+          "description": "Type of costs incurred during outages"
+        }
+      }
+    }
+  }
+}
