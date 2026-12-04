@@ -52,8 +52,10 @@ jobs:
         # the tests load the assert, powerflow, and tape modules, which are in their own
         # distributions; --no-deps keeps the arras just installed
         pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
-          "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
           "arras-tape @ git+https://github.com/arras-energy/arras-tape"
+        # arras-powerflow with its dependencies (numpy, scipy, arras-pypower), which arras
+        # no longer provides (arras-energy/arras#131); its arras is the one just installed
+        pip install "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow"
 
     - name: Check manifest
       run: |

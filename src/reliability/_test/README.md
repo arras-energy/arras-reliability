@@ -7,14 +7,16 @@ From the repository root:
 	. .venv/bin/activate
 	pip install -e . pytest
 	pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
-	  "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
 	  "arras-tape @ git+https://github.com/arras-energy/arras-tape"
+	pip install "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow"
 	pytest src/reliability/_test
 
 The tests load `module assert;`, `module powerflow;` (the meters,
 `power_metrics`, and `fault_check`), and `module tape;` (players and
 recorders), so `arras-assert`, `arras-powerflow`, and `arras-tape` must be
-installed (`--no-deps` keeps the installed `arras`); the repository's
+installed (`--no-deps` keeps the installed `arras`; `arras-powerflow` is
+installed with its dependencies, `numpy`, `scipy`, and `arras-pypower`,
+which `arras` no longer provides, arras-energy/arras#131); the repository's
 `conftest.py` turns `arras` module installs off, so the tests install
 nothing. The package must be installed (editable or not), because `Model`
 finds the module through the `arras.modules` entry point in
