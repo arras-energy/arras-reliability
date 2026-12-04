@@ -62,8 +62,8 @@ The classes of the module, in gridlabd's registration order:
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -e . pytest pytest-cov
 pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
-  "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow" \
   "arras-tape @ git+https://github.com/arras-energy/arras-tape"  # the tests load modules assert, powerflow, and tape
+pip install "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow"
 pytest --cov                                          # tests, with coverage
 python3 src/reliability/_validate/validate_classes.py    # classes against gridlabd's
 python3 .github/check_manifest.py                     # MANIFEST.md covers every file
