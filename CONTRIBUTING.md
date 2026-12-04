@@ -71,7 +71,12 @@ taking it.
        . .venv/bin/activate
        pip install --upgrade pip
        pip install -e . pytest      # installs arras from its main
-       pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert"  # the autotests load module assert
+       # the tests load modules assert, powerflow, and tape (DESIGN.md 1.3);
+       # --no-deps keeps the installed arras; arras-powerflow comes with its
+       # dependencies (numpy, scipy, arras-pypower)
+       pip install --no-deps "arras-assert @ git+https://github.com/arras-energy/arras-assert" \
+           "arras-tape @ git+https://github.com/arras-energy/arras-tape"
+       pip install "arras-powerflow @ git+https://github.com/arras-energy/arras-powerflow"
 
 3. Make your changes. Follow the conventions in [CLAUDE.md](CLAUDE.md) and
    the decisions in [DESIGN.md](DESIGN.md); match the existing code style and
